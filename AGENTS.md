@@ -62,7 +62,7 @@ Prefer the Go standard library before adding new dependencies.
 Safe unit checks (run these by default):
 ```bash
 go vet ./...
-go test -v .
+go test -v ./...
 go build ./cmd/cli
 go build ./cmd/api
 ```
@@ -73,12 +73,10 @@ make build
 ```
 
 **Warning — Integration tests**:
-`go test -v ./...` and `make test` will also run `cmd/cli/it_test.go`, which:
+`cmd/cli/it_test.go` is gated behind the `integration` build tag (`//go:build integration`). Running it (`make test-integration` or `go test -tags=integration -v ./cmd/cli`):
 1. Requires real credentials in `cmd/cli/.env` (see `cmd/cli/.env.example`: `TEST_TUNNEL_TOKEN`, `TEST_GIT_SERVER_TOKEN`, `TEST_TUNNEL_DOMAIN`, `TEST_GIT_WORKDIR`).
 2. Compiles local binaries `cmd/cli/cli` and `cmd/cli/api`.
 3. **Deletes `~/.gitfresh`** during cleanup.
-
-Run integration tests only explicitly with `go test ./cmd/cli -v` when configured.
 
 ## Constraints
 

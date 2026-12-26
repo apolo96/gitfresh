@@ -177,7 +177,7 @@ Then, edit the `.env` file to set `TEST_TUNNEL_TOKEN`, `TEST_GIT_SERVER_TOKEN`, 
 Finally, run the tests:
 
 ```bash
-go test ./cmd/cli -v
+go test -tags=integration -v ./cmd/cli
 ```
 
 ### Build project

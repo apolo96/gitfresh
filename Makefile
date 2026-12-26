@@ -1,4 +1,4 @@
-.PHONY: all build test vet
+.PHONY: all build test test-integration vet
 
 all: build test vet
 
@@ -7,7 +7,10 @@ build:
 	goreleaser build --snapshot --clean
 
 test:
-	go test -v ./... 
+	go test -v ./...
+
+test-integration:
+	go test -tags=integration -v ./cmd/cli
 
 vet:
 	go vet ./...
