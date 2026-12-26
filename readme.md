@@ -164,13 +164,15 @@ go test -v .
 
 Run CLI integration tests:
 
-First, go to ```./cli``` config environment variables:
+> **Warning**: integration tests compile local binaries and delete `~/.gitfresh` during cleanup.
+
+First, go to `./cmd/cli` and configure environment variables:
 
 ```bash
-cp .env.example .env
+cd ./cmd/cli && cp .env.example .env
 ```
 
-Then, edit the `.env` file to add valid environment variables.
+Then, edit the `.env` file to set `TEST_TUNNEL_TOKEN`, `TEST_GIT_SERVER_TOKEN`, `TEST_TUNNEL_DOMAIN`, and `TEST_GIT_WORKDIR`.
 
 Finally, run the tests:
 
